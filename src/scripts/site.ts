@@ -204,3 +204,18 @@ document.querySelector('#guide-reset')?.addEventListener('click', () => {
   filterGuides();
   guideSearch?.focus();
 });
+
+document.querySelectorAll<HTMLElement>('[data-fleet-card]').forEach((card) => {
+  const mainImg = card.querySelector<HTMLImageElement>('[data-fleet-main]');
+  const thumbs = card.querySelectorAll<HTMLButtonElement>('[data-fleet-thumb]');
+  if (!mainImg || !thumbs.length) return;
+  thumbs.forEach((button) => {
+    button.addEventListener('click', () => {
+      const nextSrc = button.dataset.fleetThumb;
+      if (!nextSrc) return;
+      mainImg.src = nextSrc;
+      if (button.dataset.fleetAlt) mainImg.alt = button.dataset.fleetAlt;
+      thumbs.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    });
+  });
+});

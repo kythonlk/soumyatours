@@ -30,10 +30,15 @@
 - Verified: `npm run build` passed with live API (8 pages); `git diff --check` passed. No test script exists. Browser appearance not checked.
 
 ## Current state — latest
-- Design refresh & SEO upgrades pending, uncommitted (`src/lib/api.ts` untouched/preserved).
-- Built with Sri Lankan tropical modernism palette (`#ffffff` canvas, `#f4f5f1` stone, `#102a22` deep Ceylon canopy, `#c24604` accessible saffron, `#f5c352` gold on dark) and `Newsreader` + `Plus Jakarta Sans` typography following Anthropic's `frontend-design` skill.
-- Production build outputs 26 static pages cleanly; `public/images` reduced from 3.9 MB to 916 KB by removing unused legacy assets and adding a 120 KB 1200×630 `og-cover.jpg` and swan `favicon.ico`.
-- Launch prerequisites still open: set `SITE_URL` in production build env (activates canonicals, `sitemap.xml`, absolute OG/schema URLs), confirm real phone/WhatsApp/email, and supply real fleet & destination photos.
+- Committed & pushed on `main` (earlier design/SEO work committed as `1659f4b`; 3-vehicle fleet update & real blurred-plate photos committed next). `src/lib/api.ts` preserved.
+- Built with Sri Lankan tropical modernism palette (`#ffffff` canvas, `#f4f5f1` stone, `#102a22` deep Ceylon canopy, `#c24604` accessible saffron, `#f5c352` gold on dark) and `Newsreader` + `Plus Jakarta Sans` typography.
+- Production build outputs 26 static pages cleanly with 3 real fleet vehicles (Nissan Caravan E25, Sunlong 30-Seater Coach, Mercedes-Benz AMG C-Class) and interactive photo galleries on `/fleet`.
+- Launch prerequisites still open: set `SITE_URL` in production build env (activates canonicals, `sitemap.xml`, absolute OG/schema URLs) and confirm real phone/WhatsApp/email.
+
+### 2026-11-23 — agy — Add Sunlong 30-seat bus & real blurred-plate fleet photos
+- What: Added Sunlong 30-Seater Coach (30 fixed seats, no jumping seats, on-board cool box) as the 3rd fleet vehicle alongside Nissan Caravan E25 and Mercedes-Benz AMG C-Class. Replaced fleet imagery with owner-supplied real photos of all 3 vehicles (Caravan E25 exterior + cabin + rear seats; Sunlong 30-seat exterior + interior + rear; Benz exterior + leather cabin + rear + boot) with all front and rear number plates heavily blurred for privacy and optimized to WebP (`public/images/fleet-*.webp`). Upgraded `FleetCards.astro` to a 3-column grid with interactive photo-view thumbnails on `/fleet` and expanded `HirePlanner` vehicle selector to 3 vehicles.
+- Files: `src/lib/fleet.ts`, `src/components/FleetCards.astro`, `src/pages/{index,fleet,local-hires}.astro`, `src/layouts/Layout.astro`, `src/styles/global.css`, `src/scripts/site.ts`, `public/images/fleet-*.webp`, `public/images/credits.txt`.
+- Verified: `npm run check` (0 errors/warnings/hints), `npm run build` (26 pages), `npm test` (8/8 Playwright + WCAG A/AA axe tests passed across 360/768/1440px), visual inspection of blurred plates and desktop/mobile screenshots (`/tmp/saumya-v4-*.png`).
 
 ### 2026-11-21 — agy — Prioritize local trips on homepage & realistic fleet photography
 - What: Reordered homepage sections so Sri Lanka trip packages are Section 2 (local Sri Lanka trips first in the 2-column grid, followed by the Dambadiva horizontal spotlight) and Fleet is Section 3, followed by the Hire Quote Planner (Section 4) and Planning strip (Section 5). Generated natural documentary-style Sri Lankan DSLR photos for both fleet vehicles (white Nissan Caravan NV350 on Colombo-suburb pebble driveway; black Mercedes-Benz AMG C-Class outside a tropical-modernist courtyard), optimized to WebP (~200 KB each), integrated into `FleetCards.astro`, and removed unused `VehicleArt.astro`.
