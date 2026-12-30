@@ -1,6 +1,8 @@
+import {siteFeatures,isDambadiva} from './features';
 import { travelGuides } from './travel-guides';
+import { destinationGuides } from './destination-guides';
 export interface TravelArticle {
-  slug:string; title:string; category:string; description:string; readTime:string; image:string; coverLabel?:string;
+  slug:string; title:string; category:string; description:string; readTime:string; image:string; coverLabel?:string; imageCaption?:string; published?:string; modified?:string;
   sections:Array<{heading:string;text:string}>;
   checklist?:string[]; sources?:Array<{title:string;url:string}>; cta:string; href:string;
 }
@@ -11,7 +13,7 @@ const baseArticles: TravelArticle[] = [
  {heading:'Count people and luggage together',text:'A passenger count is only part of the picture. Tell us about large suitcases, folded mobility aids, or event equipment. Ask the team to confirm the seating and luggage arrangement in the actual vehicle before booking.'},
  {heading:'Ask what the quote covers',text:'Check the vehicle, driver arrangements, fuel, waiting time, parking, tolls, additional stops, and return travel. Ask how changes to your schedule will be handled. Keep the final agreement in writing.'},
  {heading:'Choose the vehicle for the journey',text:'The Nissan Caravan is an option to discuss for group travel. The Mercedes-Benz AMG C-Class is an option for a private transfer or occasion. Send your needs first so the team can confirm suitability and availability.'}],cta:'Plan a local hire',href:'/local-hires#hire-planner'},
- {slug:'choosing-car-or-van-hire',title:'Car or van? Choose the ride around your day.',category:'Fleet guide',description:'Compare a Nissan Caravan and Mercedes-Benz AMG C-Class for your next local hire.',readTime:'3 min read',image:'/images/sigiriya.webp',sections:[
+ {slug:'choosing-car-or-van-hire',title:'Car or van? Choose the ride around your day.',category:'Fleet guide',description:'Compare a Nissan Caravan and Mercedes-Benz AMG C-Class for your next local hire.',readTime:'3 min read',image:'/images/travel/sigiriya-gardens-and-rock-1600.webp',sections:[
  {heading:'For a day with the family',text:'Start with your group size, luggage, and the length of the trip. A van may suit a family outing or a journey with several travelers, but the actual seating and storage configuration should always be confirmed. Ask about the Nissan Caravan and describe what you need to carry.'},
  {heading:'For a private transfer or occasion',text:'The Mercedes-Benz AMG C-Class offers a premium car option for business travel, wedding transport, and private journeys. Share the number of passengers, event timings, and any luggage. Request confirmation of the exact vehicle and presentation arrangements for your occasion.'},
  {heading:'For a trip with several stops',text:'List the whole schedule when asking for a quote. An outing with sightseeing stops or waiting periods needs different planning from a simple one-way transfer. Say whether your timings are fixed or flexible.'},
@@ -33,7 +35,7 @@ baseArticles[1].sections.push({heading:'Ask to see the actual vehicle',text:'Mod
 baseArticles[2].sources=[{title:'UNESCO: Mahabodhi Temple Complex at Bodh Gaya',url:'https://whc.unesco.org/en/list/1056/'},{title:'Bihar Tourism: Buddhist Circuit',url:'https://tourism.bihar.gov.in/in/en/home/circuits/buddhist-circuit'}];
 baseArticles[2].checklist=['Daily route and rest periods reviewed','Guide language and leadership confirmed','Meals and assistance discussed','Written inclusions and cancellation terms requested'];
 baseArticles[2].sections.unshift({heading:'Understand the route before choosing the duration',text:'Bodh Gaya is associated with the Buddha’s enlightenment, and Bihar’s Buddhist circuit also connects places such as Rajgir and Nalanda. A wider Dambadiva journey may continue to sites outside Bihar and to Nepal. Ask for the complete country-by-country route, rather than comparing packages only by the number of days or the headline price.'});
-export const articles: TravelArticle[] = [...baseArticles,...travelGuides].map(article=>{
+export const articles: TravelArticle[] = [...baseArticles,...travelGuides,...destinationGuides].filter(article=>siteFeatures.dambadiva || !isDambadiva(article)).map(article=>{
  const words=article.sections.reduce((n,s)=>n+(s.heading+' '+s.text).split(/\s+/).length,0);
  return {...article,readTime:`${Math.max(2,Math.ceil(words/200))} min read`};
 });

@@ -1,4 +1,6 @@
 ---
+import {siteFeatures} from '../lib/features';
+if (!siteFeatures.dambadiva) return Astro.redirect('/tours',302);
 import Layout from '../layouts/Layout.astro';
 import TourCard from '../components/TourCard.astro';
 import { getCatalog, plainText } from '../lib/catalog';

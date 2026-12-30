@@ -1,0 +1,9 @@
+---
+import type { JourneyIdea } from '../lib/itineraries';
+interface Props { journey:JourneyIdea }
+const {journey}=Astro.props;
+---
+<article class="route-card">
+  <a class="route-card-image" href={`/itineraries/${journey.slug}`} aria-label={`View ${journey.title}`}><img src={journey.image.replace('-1600.webp','-640.webp')} alt={journey.imageAlt} width="800" height="500" loading="lazy" /></a>
+  <div class="route-card-body"><p class="route-meta">{journey.theme} / {journey.days} {journey.days===1?'day':`days, ${journey.days-1} nights`}</p><h3><a href={`/itineraries/${journey.slug}`}>{journey.title}</a></h3><p>{journey.summary}</p><p class="route-stop-list">{journey.route.join(' → ')}</p><a href={`/itineraries/${journey.slug}`} class="text-link">See the day-by-day route</a></div>
+</article>

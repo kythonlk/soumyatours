@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import {siteFeatures} from '../lib/features';
 import InquiryForm from '../components/InquiryForm.astro';
 import { site, whatsappLink } from '../lib/site';
 
@@ -21,7 +22,7 @@ interface Props {
 
 const {
   title = 'Vehicle Hire Pita Kotte & Sri Lanka Tours | Saumya Tours',
-  description = 'Local vehicle hire from Pita Kotte: Nissan Caravan and Mercedes-Benz AMG C-Class. Plan Colombo transfers, Sri Lanka journeys, and Dambadiva pilgrimages with Saumya Tours.',
+  description = 'Local vehicle hire from Pita Kotte: Nissan Caravan and Mercedes-Benz AMG C-Class. Plan Colombo transfers, Sri Lanka journeys, and private local guides with Saumya Tours.',
   noindex = false,
   image = '/images/og-cover.jpg',
   imageAlt = 'Sigiriya rock fortress surrounded by Sri Lanka’s green canopy',
@@ -38,8 +39,9 @@ const links = [
   { href: '/local-hires', title: 'Local hires' },
   { href: '/fleet', title: 'Fleet' },
   { href: '/tours', title: 'Journeys' },
+  { href: '/destinations', title: 'Destinations' },
   { href: '/guides', title: 'Guides' },
-  { href: '/dambadiva-tours', title: 'Dambadiva' },
+  ...(siteFeatures.dambadiva ? [{href:'/dambadiva-tours',title:'Dambadiva'}] : []),
   { href: '/news', title: 'Travel guides' },
   { href: '/contact', title: 'Contact' },
 ];
@@ -50,7 +52,7 @@ const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'TravelAgency',
   name: site.name,
-  description: 'Local vehicle hire from Pita Kotte, Sri Lanka journeys, local guides, and Dambadiva pilgrimage planning.',
+  description: 'Local vehicle hire from Pita Kotte, Sri Lanka journeys, and local guide planning.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '82/4, 3rd Baptist Lane, Beddagane',
@@ -120,7 +122,7 @@ const allSchemas = [businessSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : 
     ))}
     <slot name="head" />
   </head>
-  <body data-whatsapp={site.whatsapp}>
+  <body data-whatsapp={site.whatsapp} data-inquiry-endpoint={site.inquiryEndpoint}>
     <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
@@ -169,15 +171,16 @@ const allSchemas = [businessSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : 
           <a href="/" aria-label="Saumya Tours home">
             <img src="/images/saumya-logo-v2.png" alt="Saumya Tours" width="680" height="224" loading="lazy" />
           </a>
-          <p>Local vehicle hires from Pita Kotte, Sri Lanka journeys, and Dambadiva pilgrimages planned directly with our team.</p>
+          <p>Local vehicle hires from Pita Kotte and Sri Lanka journeys planned directly with our team.</p>
         </div>
         <div>
           <h2>Explore</h2>
+          <a href="/destinations">Sri Lanka destinations</a><a href="/itineraries">Private itinerary ideas</a><a href="/travel-photos">Travel photo collection</a>
           <a href="/local-hires">Local vehicle hires</a>
           <a href="/fleet">Caravan E25, 30-Seat Bus &amp; Benz</a>
-          <a href="/guides">Local &amp; pilgrimage guides</a>
+          <a href="/guides">Local Sri Lanka guides</a>
           <a href="/tours?category=sri-lanka-tours">Sri Lanka journeys</a>
-          <a href="/dambadiva-tours">Dambadiva pilgrimages</a>
+          {siteFeatures.dambadiva && <a href="/dambadiva-tours">Dambadiva pilgrimages</a>}
           <a href="/tours?category=day-excursions">Wildlife &amp; short escapes</a>
           <a href="/news">Travel guides</a>
           <a href="/about">About Saumya Tours</a>

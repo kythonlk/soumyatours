@@ -1,5 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import ItineraryCard from '../components/ItineraryCard.astro';
+import {journeyIdeas} from '../lib/itineraries';
+import {articles} from '../lib/journal';
 import TourCard from '../components/TourCard.astro';
 import HirePlanner from '../components/HirePlanner.astro';
 import FleetCards from '../components/FleetCards.astro';
@@ -15,14 +19,14 @@ const extraPilgrimages = pilgrimage.slice(1);
 ---
 <Layout
   title="Sri Lanka Local Trips & Vehicle Hire | Saumya Tours"
-  description="Plan Sri Lanka local trips, wildlife safaris, and private vehicle hires from Pita Kotte. Nissan Caravan E25, Sunlong 30-seat coach, Mercedes-Benz AMG C-Class, and Dambadiva pilgrimages."
+  description="Plan Sri Lanka local trips, wildlife safaris, and private vehicle hires from Pita Kotte. Nissan Caravan E25, Sunlong 30-seat coach, Mercedes-Benz AMG C-Class, and private local guides."
 >
   <section class="home-hero">
     <div class="hero-copy">
       <p class="hero-location">Pita Kotte, Sri Lanka</p>
       <h1>Sri Lanka local trips and private vehicle hire.</h1>
       <p>
-        Explore Sri Lanka’s cultural triangle, hill country, and wildlife parks at your pace — or book our Nissan Caravan E25, Sunlong 30-seater coach, Mercedes-Benz AMG C-Class, local guides, and Dambadiva pilgrimages directly from Pita Kotte.
+        Explore Sri Lanka’s cultural triangle, hill country, and wildlife parks at your pace — or book our Nissan Caravan E25, Sunlong 30-seater coach, Mercedes-Benz AMG C-Class, and local guides directly from Pita Kotte.
       </p>
       <div class="hero-actions">
         <a href="#journeys" class="button button-primary">Explore local trips</a>
@@ -31,8 +35,8 @@ const extraPilgrimages = pilgrimage.slice(1);
     </div>
     <div class="hero-photo">
       <img
-        src="/images/sigiriya.webp"
-        alt="Sigiriya rock fortress surrounded by Sri Lanka’s green forest canopy at sunset"
+        src="/images/travel/sigiriya-gardens-and-rock-1600.webp"
+        alt="Sigiriya rock fortress seen from the formal gardens"
         width="1200"
         height="900"
         fetchpriority="high"
@@ -44,8 +48,8 @@ const extraPilgrimages = pilgrimage.slice(1);
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Sri Lanka trip packages and pilgrimages.</h2>
-          <p>Start with our local Sri Lanka itineraries — from multi-day island circuits to Yala wildlife escapes — or plan a Dambadiva Buddhist pilgrimage across India and Nepal.</p>
+          <h2>Sri Lanka trips, from coast to hill country.</h2>
+          <p>Start with local Sri Lanka itineraries, from multi-day island circuits to Yala wildlife escapes, or tailor a private route around your interests.</p>
         </div>
         <a href="/tours" class="text-link">View all journeys</a>
       </div>
@@ -103,6 +107,9 @@ const extraPilgrimages = pilgrimage.slice(1);
     </div>
   </section>
 
+  <section class="section section-stone"><div class="container"><div class="section-head"><div><h2>Choose the place. Then find your route.</h2><p>Practical ideas for the hills, wetlands, and coast. See the stop order and overnight bases before asking us to tailor a trip.</p></div><a class="text-link" href="/itineraries">All six itinerary ideas</a></div><div class="route-grid route-grid-home">{journeyIdeas.filter(j=>['hill-country-lakes-and-waterfalls','weligama-mirissa-coastal-break','south-coast-seven-day-route'].includes(j.slug)).map(j=><ItineraryCard journey={j} />)}</div><div class="discovery-links"><a class="text-link" href="/destinations">Explore 12 destinations</a><a class="text-link" href="/news">Read destination guides</a></div></div></section>
+  <section class="section"><div class="container"><div class="section-head"><div><h2>Sri Lanka, frame by frame.</h2><p>Real travel photographs supplied for the collection: the garden approach to Sigiriya, tea-country waterfalls, waterways, and the coast.</p></div><a class="text-link" href="/travel-photos">View all 14 photos</a></div><PhotoGallery preview /></div></section>
+
   <section class="section section-stone" id="fleet">
     <div class="container">
       <div class="section-head">
@@ -130,13 +137,13 @@ const extraPilgrimages = pilgrimage.slice(1);
       </div>
       <div class="values-grid">
         <div class="value">
-          <h3>Local &amp; pilgrimage guides</h3>
-          <p>Arrange Sri Lanka sightseeing commentary or discuss Dambadiva tour leadership around your group’s language and walking pace.</p>
+          <h3>Local Sri Lanka guides</h3>
+          <p>Arrange Sri Lanka sightseeing commentary around your group’s language, interests, and walking pace.</p>
           <a href="/guides" class="text-link">Explore guide options</a>
         </div>
         <div class="value">
-          <h3>12 sourced travel guides</h3>
-          <p>Checklists and official links covering Bandaranaike Airport transfers, Sigiriya, Kandy, Ella rail bookings, Yala, and Dambadiva.</p>
+          <h3>{articles.length} sourced travel guides</h3>
+          <p>Checklists and official links covering Bandaranaike Airport transfers, Sigiriya, Kandy, Ella rail bookings, Yala, and the south coast.</p>
           <a href="/news" class="text-link">Read travel guides</a>
         </div>
         <div class="value">

@@ -47,4 +47,19 @@ The homepage prioritizes local hires. `/local-hires` has a WhatsApp quote planne
 
 Business and article JSON-LD, unique page titles/descriptions, crawlable internal links, responsive local images, and conditional sitemap/canonical support form the SEO foundation. Before public launch, set the real `SITE_URL`, verify the business contact information, and validate the deployed URL in Google Search Console. Keep the Google Business Profile address and service information consistent. Search positions cannot be guaranteed.
 
-The guide library contains 12 sourced articles with topic filtering, search, related reading, and interactive planning checklists. Content is split between `src/lib/journal.ts` and `src/lib/travel-guides.ts`; sources appear on each guide page. Destination cards without a relevant approved photo use a labeled typographic cover. Avoid using unrelated travel photos or inventing current news, rates, schedules, and site-access promises.
+The guide library contains 20 retained sourced articles (19 public while Dambadiva is disabled) with topic filtering, search, related reading, and interactive planning checklists. Content is split between `src/lib/journal.ts`, `src/lib/travel-guides.ts`, and `src/lib/destination-guides.ts`; sources appear on each guide page. Destination cards without a relevant approved photo use a labeled typographic cover. Avoid using unrelated travel photos or inventing current news, rates, schedules, and site-access promises.
+
+
+## Destination photography and itinerary ideas (30 December 2026)
+
+- `/travel-photos`: all 14 supplied photos, theme filters, a native-dialog viewer, previous/next controls, and keyboard navigation. Source records are in `src/lib/travel-photos.ts` and `public/images/travel/credits.txt`. Captions do not geotag unnamed lakes, waterfalls, surf breaks, coastlines, or whale species.
+- `/destinations`: 12 real places with sourced guide links, map searches, and relevant route links.
+- `/itineraries`: six suggested private routes (1–7 days), with filter controls, day-by-day plans, overnight bases, optional activities, and quote inquiries. They are editorial itinerary ideas, not live availability, fixed departures, or imported customer prices. Data: `src/lib/itineraries.ts`.
+- Eight added guides cover Nuwara Eliya/Gregory Lake, Horton Plains/Baker’s Falls, Hatton/Talawakelle, Mirissa, Weligama, Madu Ganga/Balapitiya, Hikkaduwa, and responsible whale watching. New publication dates are explicit in article data; existing articles retain their original dates.
+- Photography is optimized to two WebP sizes. In particular, the owner-supplied Sigiriya garden photo replaces the prior homepage/catalog/guide fallback image. Photos whose precise location is unconfirmed carry visible descriptive captions, while destination facts have separate official sources.
+- Expanded Playwright checks cover the gallery’s keyboard behavior and focus restoration, filters, all new pages, itinerary night counts, source-guide links, and inquiry context. Tests mock the live inquiry email endpoint.
+
+
+## Temporarily disabled Dambadiva service
+
+`src/lib/features.ts` holds `siteFeatures.dambadiva = false`. It filters Dambadiva out of the normalized tour catalog, published guide collection, navigation, guide options, and public references. The retained overview route redirects to `/tours` with `noindex`; the individual disabled tour and guide routes are not generated. The sitemap builder skips noindex and refresh-redirect pages. Source content remains available for a deliberate future re-enable and rebuild. Current public guide count is 19.

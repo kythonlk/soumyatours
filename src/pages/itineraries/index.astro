@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ItineraryCard from '../../components/ItineraryCard.astro';
+import { journeyIdeas } from '../../lib/itineraries';
+const schema={'@context':'https://schema.org','@type':'ItemList',name:'Sri Lanka private itinerary ideas',itemListElement:journeyIdeas.map((j,i)=>({'@type':'ListItem',position:i+1,name:j.title,url:new URL(`/itineraries/${j.slug}`,Astro.site).href}))};
+---
+<Layout title="Sri Lanka Itinerary Ideas: 1–7 Days | Saumya Tours" description="Six real Sri Lanka route ideas: Nuwara Eliya, Horton Plains, Madu Ganga, Hikkaduwa, Galle, Weligama, and a seven-day south-coast journey. Plan your private trip." breadcrumbs={[{name:'Home',href:'/'},{name:'Itineraries',href:'/itineraries'}]} schema={schema}>
+<section class="page-hero"><div class="container"><p class="breadcrumb"><a href="/">Home</a> / Itinerary ideas</p><h1>Good routes leave room<br />for the place.</h1><p>Six starting points for a private Sri Lanka journey, from a wetland day out to a week on the coast. Each shows the stop order, overnight bases, and choices to discuss before requesting a quote.</p><div class="filter-bar" role="group" aria-label="Filter itinerary ideas">{['All routes','Highlands','Coast','Waterways'].map((label,i)=><button type="button" data-route-filter={i===0?'all':label} aria-pressed={i===0} aria-controls="route-grid">{label}</button>)}</div></div></section>
+<section class="section"><div class="container"><p id="route-count" class="results-count" role="status" aria-live="polite">{journeyIdeas.length} itinerary ideas</p><div class="route-grid" id="route-grid">{journeyIdeas.map(j=><div data-route-theme={j.theme}><ItineraryCard journey={j} /></div>)}</div><div class="travel-note discovery-note"><h2>Your dates shape the final plan.</h2><p>These are itinerary ideas, not fixed departures or priced packages. Transport, accommodation, tickets, guides, and optional activities are confirmed in a written quote. We’ll adjust the route to your arrival, walking pace, and interests.</p></div></div></section>
+<script>import '../../scripts/discovery';</script>
+</Layout>

@@ -1,4 +1,5 @@
 ---
+import {siteFeatures} from '../lib/features';
 import Layout from '../layouts/Layout.astro';
 import TourCard from '../components/TourCard.astro';
 import { getCatalog, plainText } from '../lib/catalog';
@@ -7,7 +8,7 @@ const tours = await getCatalog();
 const filters = [
   { id: 'all', label: 'All journeys' },
   { id: 'sri-lanka-tours', label: 'Sri Lanka' },
-  { id: 'dambadiva-pilgrimages', label: 'Dambadiva' },
+  ...(siteFeatures.dambadiva ? [{id:'dambadiva-pilgrimages',label:'Dambadiva'}] : []),
   { id: 'day-excursions', label: 'Wildlife & short escapes' },
 ];
 
@@ -25,16 +26,17 @@ const listSchema = {
 };
 ---
 <Layout
-  title="Sri Lanka Journeys & Dambadiva Tours | Saumya Tours"
-  description="Browse Sri Lanka holidays, Dambadiva Buddhist pilgrimages, and Yala wildlife escapes. Compare routes and request a written quote from Saumya Tours."
+  title="Sri Lanka Journeys & Private Tours | Saumya Tours"
+  description="Browse Sri Lanka holidays, hill-country itineraries, and Yala wildlife escapes. Compare routes and request a written quote from Saumya Tours."
   breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Our journeys', href: '/tours' }]}
   schema={listSchema}
 >
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a> / Our journeys</p>
-      <h1>Published journeys across Sri Lanka and Dambadiva.</h1>
+      <h1>Published journeys across Sri Lanka.</h1>
       <p>Filter by destination to compare itineraries, durations, and starting prices, or ask our team to tailor a private route.</p>
+      <div class="hero-actions"><a href="/itineraries" class="button button-primary">Explore six private itinerary ideas</a><a href="/destinations" class="text-link">Discover the destinations</a></div>
       <div class="filter-bar" role="group" aria-label="Filter journeys by destination">
         {filters.map((f, i) => (
           <button type="button" data-filter={f.id} aria-pressed={i === 0} aria-controls="tours-grid">

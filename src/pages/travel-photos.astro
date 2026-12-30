@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import {travelPhotos} from '../lib/travel-photos';
+const themes=[...new Set(travelPhotos.map(p=>p.theme))];
+const schema={'@context':'https://schema.org','@type':'ImageGallery',name:'Saumya Tours supplied travel photo collection',description:'Fourteen supplied photographs of hills, waterways, wildlife, coastal travel, and Sigiriya.',hasPart:travelPhotos.map(p=>({'@type':'ImageObject',contentUrl:new URL(p.src,Astro.site).href,caption:p.caption,description:p.alt,...(p.location?{contentLocation:{'@type':'Place',name:p.location}}:{})}))};
+---
+<Layout title="Sri Lanka Travel Photo Collection | Saumya Tours" description="Explore 14 supplied travel photos: misty hills, waterfalls, Horton Plains, coastal scenes, waterways, and Sigiriya. Find destination guides and private route ideas." breadcrumbs={[{name:'Home',href:'/'},{name:'Travel photos',href:'/travel-photos'}]} image="/images/travel/sigiriya-gardens-and-rock-1600.webp" imageAlt="The garden approach to Sigiriya" schema={schema}>
+<section class="page-hero"><div class="container"><p class="breadcrumb"><a href="/">Home</a> / Travel photos</p><h1>Small moments.<br />A wider view of Sri Lanka.</h1><p>Fourteen photographs supplied for our travel collection. Open a photo to see the full frame, then use our guides to turn your interests into a route.</p><p class="photo-provenance">Captions describe what is visible. Horton Plains and Sigiriya can be identified in their photographs; other exact viewpoints have not been recorded, so we do not attach guessed destination labels.</p><div class="filter-bar" role="group" aria-label="Filter travel photos">{['All photos',...themes].map((theme,i)=><button type="button" data-photo-filter={i===0?'all':theme} aria-pressed={i===0} aria-controls="photo-collection">{theme}</button>)}</div></div></section>
+<section class="section"><div class="container" id="photo-collection"><p id="photo-count" class="results-count" role="status" aria-live="polite">{travelPhotos.length} photos</p><PhotoGallery /></div></section>
+<section class="section section-stone"><div class="container collection-cta"><div><h2>Found the feeling<br />you want to travel for?</h2><p>Explore real destinations and routes, then ask us to shape a journey around them.</p></div><div class="hero-actions"><a href="/destinations" class="button button-primary">Explore destinations</a><a href="/itineraries" class="text-link">See itinerary ideas</a></div></div></section>
+</Layout>

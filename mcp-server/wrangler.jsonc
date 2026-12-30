@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saumya-quotes-mcp",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-11",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "kythonlk@gmail.com"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "https://saumyatours.com",
+    "FROM_EMAIL": "contact@saumyatours.com",
+    "INQUIRY_TO": "kythonlk@gmail.com"
+  }
+}

@@ -79,21 +79,45 @@ function showWhatsAppHandoff(form: HTMLFormElement, url: string, prefix: string)
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
+function sendEmailCopy(payload: Record<string, string>) {
+  const endpoint = document.body.dataset.inquiryEndpoint;
+  if (!endpoint) return;
+  fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...payload, page: location.href }),
+    keepalive: true,
+  }).catch(() => {
+    // WhatsApp handoff stays active even if the background email endpoint is unreachable.
+  });
+}
+
 document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach((form) => {
   setMinDate(form);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
+    const fields = {
+      kind: 'inquiry',
+      name: String(data.get('name') || '').trim(),
+      phone: String(data.get('phone') || '').trim(),
+      tour: String(data.get('tour') || 'Help me choose'),
+      date: String(data.get('date') || 'Flexible'),
+      travelers: String(data.get('travelers') || ''),
+      message: String(data.get('message') || '').trim() || 'None yet',
+      company_website: String(data.get('company_website') || ''),
+    };
+    sendEmailCopy(fields);
     const message = [
       "Hello Saumya Tours, I'd like to plan a journey.",
       '',
-      `Name: ${String(data.get('name')).trim()}`,
-      `Phone: ${String(data.get('phone')).trim()}`,
-      `Journey: ${data.get('tour') || 'Help me choose'}`,
-      `Departure: ${data.get('date') || 'Flexible'}`,
-      `Group: ${data.get('travelers')}`,
-      `Requests: ${String(data.get('message') || '').trim() || 'None yet'}`,
+      `Name: ${fields.name}`,
+      `Phone: ${fields.phone}`,
+      `Journey: ${fields.tour}`,
+      `Departure: ${fields.date}`,
+      `Group: ${fields.travelers}`,
+      `Requests: ${fields.message}`,
     ].join('\n');
     const url = `https://wa.me/${document.body.dataset.whatsapp}?text=${encodeURIComponent(message)}`;
     showWhatsAppHandoff(form, url, 'Your inquiry is ready.');
@@ -111,17 +135,30 @@ if (hireForm) {
     event.preventDefault();
     if (!hireForm.reportValidity()) return;
     const d = new FormData(hireForm);
+    const fields = {
+      kind: 'hire',
+      name: String(d.get('name') || '').trim(),
+      vehicle: String(d.get('vehicle') || ''),
+      pickup: String(d.get('pickup') || '').trim(),
+      dropoff: String(d.get('dropoff') || '').trim(),
+      date: String(d.get('date') || ''),
+      service: String(d.get('service') || ''),
+      people: String(d.get('people') || ''),
+      notes: String(d.get('notes') || '').trim() || 'None yet',
+      company_website: String(d.get('company_website') || ''),
+    };
+    sendEmailCopy(fields);
     const text = [
       'Hello Saumya Tours, I would like a local hire quote.',
       '',
-      `Name: ${String(d.get('name')).trim()}`,
-      `Vehicle: ${d.get('vehicle')}`,
-      `Pickup: ${String(d.get('pickup')).trim()}`,
-      `Destination: ${String(d.get('dropoff')).trim()}`,
-      `Date: ${d.get('date')}`,
-      `Journey: ${d.get('service')}`,
-      `Travelers: ${d.get('people')}`,
-      `Notes: ${String(d.get('notes') || '').trim() || 'None yet'}`,
+      `Name: ${fields.name}`,
+      `Vehicle: ${fields.vehicle}`,
+      `Pickup: ${fields.pickup}`,
+      `Destination: ${fields.dropoff}`,
+      `Date: ${fields.date}`,
+      `Journey: ${fields.service}`,
+      `Travelers: ${fields.people}`,
+      `Notes: ${fields.notes}`,
       '',
       'Please confirm availability, suitability, and the total quote.',
     ].join('\n');
@@ -169,7 +206,7 @@ document.addEventListener(
     if (img instanceof HTMLImageElement && img.closest('main') && !img.dataset.fallbackApplied) {
       img.dataset.fallbackApplied = 'true';
       img.removeAttribute('srcset');
-      img.src = '/images/sigiriya.webp';
+      img.src = '/images/travel/sigiriya-gardens-and-rock-1600.webp';
       img.alt = "Sri Lanka's Sigiriya rock fortress";
     }
   },

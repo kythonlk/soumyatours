@@ -1,9 +1,10 @@
 ---
+import {siteFeatures} from '../lib/features';
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout
-  title="Local Sri Lanka Guides & Dambadiva Guidance | Saumya Tours"
-  description="Request a local guide for Sri Lanka sightseeing or tour leadership for a Dambadiva pilgrimage. Discuss language, pace, and group needs with Saumya Tours."
+  title="Local Sri Lanka Guides & Private Trips | Saumya Tours"
+  description="Request a local guide for Sri Lanka sightseeing and private island journeys. Discuss language, pace, and group needs with Saumya Tours."
   breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides' }]}
 >
   <section class="page-hero">
@@ -17,7 +18,7 @@ import Layout from '../layouts/Layout.astro';
   <section class="section">
     <div class="container guide-options">
       <article>
-        <img src="/images/sigiriya.webp" alt="Sigiriya rock fortress in Sri Lanka" width="800" height="560" loading="lazy" />
+        <img src="/images/travel/sigiriya-gardens-and-rock-1600.webp" alt="Sigiriya rock fortress in Sri Lanka" width="800" height="560" loading="lazy" />
         <div>
           <h2>A local guide for your island journey.</h2>
           <p>
@@ -32,7 +33,7 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </article>
 
-      <article>
+      {siteFeatures.dambadiva && (      <article>
         <img src="/images/dambadiva.webp" alt="Pilgrims at the Mahabodhi Temple in Bodh Gaya" width="800" height="560" loading="lazy" />
         <div>
           <h2>Guidance for your Dambadiva pilgrimage.</h2>
@@ -43,6 +44,7 @@ import Layout from '../layouts/Layout.astro';
           <a class="button button-primary" href="/dambadiva-tours">Explore Dambadiva journeys</a>
         </div>
       </article>
+      )}
     </div>
   </section>
 

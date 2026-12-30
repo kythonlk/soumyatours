@@ -14,3 +14,8 @@ Fleet imagery (owner-supplied, number plates blurred for privacy)
 - fleet-nissan-caravan.webp, fleet-caravan-interior.webp, fleet-caravan-rear-seats.webp: Nissan Caravan E25 exterior and cabin seating photos.
 - fleet-sunlong-bus.webp, fleet-sunlong-interior.webp, fleet-sunlong-rear.webp: Sunlong 30-seater coach (30 fixed seats, no jumping seats, cool box) exterior & interior photos.
 - fleet-amg-c-class.webp, fleet-amg-interior.webp, fleet-amg-rear.webp, fleet-amg-boot.webp: Mercedes-Benz AMG C-Class exterior, leather cabin & boot photos.
+
+30 December 2026 travel collection:
+- Fourteen photographs supplied in chat, optimized as public/images/travel/*-{640,1600}.webp.
+- Details and identification limits: public/images/travel/credits.txt.
+- The newly supplied Sigiriya garden photograph replaces the older Sigiriya image on the homepage and normalized catalog covers.

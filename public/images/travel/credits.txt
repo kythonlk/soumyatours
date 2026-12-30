@@ -1,0 +1,24 @@
+Saumya Tours travel collection — supplied in chat on 30 December 2026.
+Fourteen supplied photographs were resized and encoded to WebP in 640px and up-to-1600px versions. No scenery was generated or replaced.
+
+Photo identification policy:
+- Sigiriya: distinctive rock fortress and central garden approach visible in photo 14.
+- Horton Plains National Park: readable park and Baker's Falls signage visible in photo 5.
+- Other exact viewpoints, lakes, surf breaks, coastlines, and marine-wildlife species were not provided. Descriptive captions deliberately do not assert them.
+- A picture used to illustrate a guide is accompanied by a caption when its exact location is unconfirmed. Destination facts and routes are supported separately by the linked official sources.
+
+Files:
+misty-lake-inlet (photo 1)
+tea-hills-in-cloud (photo 2)
+misty-reservoir (photo 3)
+tea-country-waterfall (photo 4)
+horton-plains-trail-sign (photo 5)
+highland-grassland (photo 6)
+boat-bow-in-mist (photo 7)
+lake-boats-in-fog (photo 8)
+surfer-on-green-wave (photo 9)
+palm-lined-waterway (photo 10)
+clear-water-snorkelling (photo 11)
+whale-tail-at-sea (photo 12)
+palms-above-the-coast (photo 13)
+sigiriya-gardens-and-rock (photo 14)

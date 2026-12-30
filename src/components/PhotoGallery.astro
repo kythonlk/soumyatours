@@ -1,0 +1,11 @@
+---
+import {travelPhotos} from '../lib/travel-photos';
+interface Props {preview?:boolean}
+const {preview=false}=Astro.props;
+const photos=preview?[travelPhotos[13],travelPhotos[3],travelPhotos[9],travelPhotos[12]]:travelPhotos;
+---
+<div class:list={['travel-photo-grid',preview&&'travel-photo-preview']}>
+{photos.map(photo=><figure data-photo-theme={photo.theme}><button type="button" class="travel-photo-open" data-travel-photo={photo.src} data-travel-caption={photo.caption} data-travel-alt={photo.alt} aria-label={`Open photo: ${photo.caption}`}><img src={photo.thumbnail} srcset={`${photo.thumbnail} ${Math.min(photo.width,640)}w, ${photo.src} ${Math.min(photo.width,1600)}w`} sizes={preview?'(max-width: 700px) 90vw, 25vw':'(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 30vw'} alt={photo.alt} style={`object-position:${photo.focalPoint}`} width={photo.width} height={photo.height} loading="lazy" decoding="async" /><span class="photo-enlarge" aria-hidden="true">＋</span></button><figcaption><span>{photo.theme}</span>{photo.caption}</figcaption></figure>)}
+</div>
+<dialog id="travel-photo-dialog" class="travel-photo-dialog" aria-labelledby="travel-photo-title"><div class="photo-dialog-toolbar"><h2 id="travel-photo-title">Travel photo</h2><button type="button" data-photo-close aria-label="Close photo">×</button></div><img id="travel-photo-full" src={photos[0].src} loading="lazy" alt={photos[0].alt} width="1600" height="1100" /><div class="photo-dialog-bottom"><button type="button" data-photo-prev aria-label="Previous photo">←</button><p id="travel-photo-caption" role="status" aria-live="polite"></p><button type="button" data-photo-next aria-label="Next photo">→</button></div></dialog>
+<script>import '../scripts/discovery';</script>

@@ -1,0 +1,276 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/site';
+---
+<Layout
+  title="Quote Portal | Saumya Tours"
+  description="Mobile-friendly Saumya Tours portal to create, save, and export quotations and booking confirmations."
+  noindex
+>
+  <section id="portal-gate" class="section qb-gate qb-no-print" data-pass={site.portalPassword}>
+    <div class="container">
+      <div class="qb-lock-card">
+        <p class="qb-lock-eyebrow">Saumya Tours · Staff Portal</p>
+        <h1>Quote Portal</h1>
+        <p id="qb-lock-hint">Enter the portal passcode to create, edit, and export client quotations and booking confirmations.</p>
+        <form id="qb-unlock-form" class="qb-unlock-form">
+          <label for="qb-passcode">
+            Passcode
+            <input
+              id="qb-passcode"
+              name="passcode"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter portal passcode"
+            />
+          </label>
+          <button type="submit" class="button button-primary">Unlock portal</button>
+          <p id="qb-unlock-error" class="qb-error" role="alert" aria-live="assertive"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="portal-app" hidden>
+    <section class="page-hero qb-portal-hero qb-no-print">
+      <div class="container">
+        <div class="qb-portal-head">
+          <div>
+            <p class="breadcrumb"><a href="/">Home</a> / Quote portal</p>
+            <h1>Quote portal</h1>
+            <p>Create, save, and share clean A4 PDF quotations or WhatsApp messages from phone or desktop.</p>
+          </div>
+          <div class="qb-head-actions">
+            <button type="button" class="button button-primary" id="qb-print-top">Print / PDF</button>
+            <button type="button" class="button button-dark" id="qb-save-top">Save quote</button>
+            <button type="button" class="button button-outline" id="qb-copy-wa-top">Copy WhatsApp</button>
+            <button type="button" class="button button-outline" id="qb-copy-link">Copy link</button>
+            <button type="button" class="button button-outline" id="qb-lock-btn">Lock</button>
+          </div>
+        </div>
+        <div class="qb-presets" aria-label="Quick presets">
+          <button type="button" class="qb-chip" id="qb-reset-blank">+ New blank</button>
+          <button type="button" class="qb-chip" id="qb-load-wagonr">Wagon R (175k)</button>
+          <button type="button" class="qb-chip" id="qb-load-confirm">South Coast Confirm (180k)</button>
+          <button type="button" class="qb-chip" id="qb-load-preset">Caravan E25 (125k)</button>
+        </div>
+        <p id="qb-status" class="form-status" role="status" aria-live="polite" style="margin-top: 12px;"></p>
+      </div>
+    </section>
+
+    <div class="qb-mobile-tabs qb-no-print" role="tablist" aria-label="Portal view">
+      <button type="button" role="tab" id="tab-edit" aria-selected="true" data-qb-tab="edit">Edit</button>
+      <button type="button" role="tab" id="tab-preview" aria-selected="false" data-qb-tab="preview">Preview</button>
+      <button type="button" role="tab" id="tab-saved" aria-selected="false" data-qb-tab="saved">
+        Saved (<span id="qb-saved-count">0</span>)
+      </button>
+    </div>
+
+    <section class="section qb-section">
+      <div class="container">
+        <div class="qb-saved-panel qb-no-print" id="qb-saved-panel" data-qb-pane="saved">
+          <div class="qb-saved-head">
+            <h2>Saved quotes</h2>
+            <p>Stored on this device. Tap any quote to load it or copy its shareable link.</p>
+          </div>
+          <div id="qb-saved-list" class="qb-saved-list"></div>
+          <p id="qb-saved-empty" class="form-note">No saved quotes yet. Tap <strong>Save quote</strong> to store your current draft here.</p>
+        </div>
+
+        <div class="qb-layout">
+          <form
+            id="qb-form"
+            class="qb-editor qb-no-print"
+            data-qb-pane="edit"
+            data-phone={site.phone}
+            data-email={site.email}
+            data-address={site.address}
+            data-url={site.url}
+          >
+            <div class="qb-group">
+              <h2>Document details</h2>
+              <div class="form-row">
+                <label for="qb-doc-type">
+                  Document type
+                  <select id="qb-doc-type" name="docType">
+                    <option value="Quotation">Quotation</option>
+                    <option value="Booking Confirmation">Booking Confirmation</option>
+                  </select>
+                </label>
+                <label for="qb-ref">
+                  Reference no.
+                  <input id="qb-ref" name="ref" type="text" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label for="qb-quote-date">
+                  Date
+                  <input id="qb-quote-date" name="quoteDate" type="text" />
+                </label>
+                <label for="qb-dates">
+                  Travel dates
+                  <input id="qb-dates" name="travelDates" type="text" />
+                </label>
+              </div>
+              <label for="qb-title">
+                Trip / subject
+                <input id="qb-title" name="title" type="text" />
+              </label>
+              <div class="form-row">
+                <label for="qb-group">
+                  Passengers
+                  <input id="qb-group" name="groupSize" type="text" />
+                </label>
+                <label for="qb-vehicle">
+                  Vehicle
+                  <input id="qb-vehicle" name="vehicle" type="text" placeholder="e.g. Suzuki Wagon R (AC)" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label for="qb-driver">
+                  Distance / driver
+                  <input id="qb-driver" name="driver" type="text" placeholder="e.g. Driver & fuel · 900 km included" />
+                </label>
+                <label for="qb-currency">
+                  Currency
+                  <select id="qb-currency" name="currency">
+                    <option value="LKR" selected>LKR</option>
+                    <option value="USD">USD</option>
+                    <option value="INR">INR</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label for="qb-price">
+                  Total price
+                  <input id="qb-price" name="price" type="text" inputmode="decimal" />
+                </label>
+                <label for="qb-price-note">
+                  Price breakdown line
+                  <input id="qb-price-note" name="priceNote" type="text" />
+                </label>
+              </div>
+            </div>
+
+            <div class="qb-group">
+              <div class="qb-group-head">
+                <h2>Itinerary</h2>
+                <button type="button" class="button button-outline qb-btn-sm" id="qb-add-day">+ Add day</button>
+              </div>
+              <div id="qb-days-list" class="qb-days-list"></div>
+            </div>
+
+            <div class="qb-group">
+              <h2>Included, not included &amp; notes</h2>
+              <label for="qb-inclusions">
+                Included (one per line)
+                <textarea id="qb-inclusions" name="inclusions" rows="4"></textarea>
+              </label>
+              <label for="qb-exclusions">
+                Not included (one per line)
+                <textarea id="qb-exclusions" name="exclusions" rows="4"></textarea>
+              </label>
+              <label for="qb-notes">
+                Notes (leave blank to hide)
+                <textarea id="qb-notes" name="notes" rows="2"></textarea>
+              </label>
+            </div>
+
+            <div class="qb-group">
+              <h2>Send</h2>
+              <label for="qb-client-phone">
+                Client WhatsApp number (optional, with country code)
+                <input id="qb-client-phone" name="clientPhone" type="tel" placeholder="e.g. 94771234567" />
+              </label>
+              <div class="qb-actions">
+                <button type="button" class="button button-primary" id="qb-print">Print / Save PDF</button>
+                <button type="button" class="button button-dark" id="qb-copy-wa">Copy WhatsApp</button>
+                <button type="button" class="button button-outline" id="qb-open-wa">Open WhatsApp</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="qb-preview-wrap" data-qb-pane="preview">
+            <article class="quote-doc" id="quote-sheet" aria-label="Quotation preview">
+              <header class="qd-header">
+                <div class="qd-brand">
+                  <img src="/images/saumya-logo-v2.png" alt="Saumya Tours" width="680" height="224" />
+                  <p>{site.address}</p>
+                  <p>Tel / WhatsApp: {site.phone} | {site.email} | saumyatours.com</p>
+                </div>
+                <div class="qd-doc-meta">
+                  <h2 data-out="docType">Quotation</h2>
+                  <p><strong>Ref:</strong> <span data-out="ref">SMY-2026-1220</span></p>
+                  <p><strong>Date:</strong> <span data-out="quoteDate">8 Dec 2026</span></p>
+                </div>
+              </header>
+
+              <section class="qd-summary">
+                <div class="qd-title-row">
+                  <div>
+                    <p class="qd-subject" data-out="title">Sri Lanka Private Transport</p>
+                    <p class="qd-subline" data-out="priceNote"></p>
+                  </div>
+                  <div class="qd-total">
+                    <span>Total</span>
+                    <strong data-out="priceDisplay">LKR 175,000</strong>
+                  </div>
+                </div>
+
+                <dl class="qd-facts">
+                  <div><dt>Dates</dt><dd data-out="travelDates"></dd></div>
+                  <div><dt>Passengers</dt><dd data-out="groupSize"></dd></div>
+                  <div><dt>Vehicle</dt><dd data-out="vehicle"></dd></div>
+                  <div><dt>Distance / Driver</dt><dd data-out="driver"></dd></div>
+                </dl>
+              </section>
+
+              <section class="qd-block">
+                <h3>Transport Schedule</h3>
+                <table class="qd-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Route</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody id="qs-days-body"></tbody>
+                </table>
+              </section>
+
+              <section class="qd-cols">
+                <div>
+                  <h3>Included</h3>
+                  <ul id="qs-inclusions-list"></ul>
+                </div>
+                <div>
+                  <h3>Not Included</h3>
+                  <ul id="qs-exclusions-list"></ul>
+                </div>
+              </section>
+
+              <p class="qd-notes" id="qs-notes-wrap"><strong>Note:</strong> <span data-out="notes"></span></p>
+
+              <footer class="qd-footer">
+                <span>{site.name} — saumyatours.com</span>
+                <span>WhatsApp: {site.phone}</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="qb-mobile-bar qb-no-print" aria-label="Quick mobile actions">
+      <button type="button" class="button button-outline" id="qb-mobile-save">Save</button>
+      <button type="button" class="button button-primary" id="qb-mobile-pdf">Print / PDF</button>
+      <button type="button" class="button button-dark" id="qb-mobile-wa">WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/quote-builder';
+  </script>
+</Layout>

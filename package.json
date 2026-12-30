@@ -12,7 +12,10 @@
     "astro": "astro",
     "postbuild": "node scripts/postbuild.mjs",
     "check": "astro check",
-    "test": "playwright test"
+    "test": "playwright test",
+    "ig:post": "node scripts/generate-instagram-post.mjs",
+    "mcp:http": "node mcp-server/http.mjs",
+    "mcp:stdio": "node mcp-server/stdio.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

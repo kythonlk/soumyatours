@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { articles } from '../../lib/journal';
+import {journeyIdeas} from '../../lib/itineraries';
 
 export function getStaticPaths() {
   return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
@@ -19,8 +20,8 @@ const articleSchema = {
   description: article.description,
   author: { '@type': 'Organization', name: 'Saumya Tours' },
   publisher: { '@type': 'Organization', name: 'Saumya Tours' },
-  datePublished: '2026-11-16',
-  dateModified: '2026-11-21',
+  datePublished: article.published || '2026-11-16',
+  dateModified: article.modified || '2026-11-21',
   ...(Astro.site
     ? {
         ...(article.image ? { image: new URL(article.image, Astro.site).href } : {}),
@@ -52,7 +53,7 @@ const articleSchema = {
         <h1>{article.title}</h1>
         <p>{article.description}</p>
         <p class="article-meta">
-          Saumya Tours editorial team / <time datetime="2026-11-16">16 November 2026</time> / {article.readTime}
+          Saumya Tours editorial team / <time datetime={article.published || '2026-11-16'}>{new Date(`${article.published || '2026-11-16'}T12:00:00Z`).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time> / {article.readTime}
         </p>
       </div>
     </header>
@@ -69,6 +70,7 @@ const articleSchema = {
         </nav>
 
         <div class="prose-page">
+          {article.imageCaption && <figure class="guide-feature-photo"><img src={article.image} alt={article.imageCaption} width="1200" height="800" loading="lazy" /><figcaption>{article.imageCaption}</figcaption></figure>}
           {article.sections.map((s, i) => (
             <section id={`section-${i}`}>
               <h2>{s.heading}</h2>
@@ -110,6 +112,7 @@ const articleSchema = {
           </section>
 
           <a href={article.href} class="button button-primary">{article.cta}</a>
+          {journeyIdeas.some(j=>j.guideSlugs.includes(article.slug)) && <section class="article-sources"><h2>Visit this place on a route</h2><ul>{journeyIdeas.filter(j=>j.guideSlugs.includes(article.slug)).map(j=><li><a href={`/itineraries/${j.slug}`}>{j.days} {j.days===1?'day':'days'}: {j.title}</a></li>)}</ul></section>}
         </div>
       </div>
     </div>
